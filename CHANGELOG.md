@@ -5,6 +5,12 @@ bump `mdb.N`；纯文档变更不需要。
 
 ## [未发布]
 
+### 修复
+
+- 改用 Docker Hub 官方 openEuler 镜像并刷新已过期的 digest，修复定时全矩阵
+  工作流在镜像拉取阶段失败，同时避免 Quay 滚动 tag 删除历史 digest。
+- 停止在 CI 中校验操作系统镜像 digest；镜像仍按 immutable digest 固定构建。
+
 ## [9.1.3-mdb.1] - 2026-11-11
 
 ### 新增

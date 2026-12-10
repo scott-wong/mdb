@@ -7,7 +7,6 @@ source "$SCRIPT_DIR/lib.sh"
 source_baseline
 
 require_command git
-require_command curl
 
 check_tag() {
     local repo="$1"
@@ -24,12 +23,3 @@ check_tag() {
 check_tag "https://github.com/valkey-io/valkey.git" "$VALKEY_TAG" "$VALKEY_COMMIT"
 check_tag "https://github.com/Tongsuo-Project/Tongsuo.git" "$TONGSHUO_VERSION" "$TONGSHUO_COMMIT"
 check_tag "https://github.com/krallin/tini.git" "$TINI_TAG" "$TINI_COMMIT"
-
-if command -v crane >/dev/null 2>&1; then
-    actual="$(crane digest "$OPENEULER_BASE")"
-    test "$actual" = "$OPENEULER_BASE_INDEX_DIGEST" \
-        || die "openEuler digest drift: expected $OPENEULER_BASE_INDEX_DIGEST, got $actual"
-    printf '[ok] openEuler base digest\n'
-else
-    printf '[skip] crane unavailable; base digest checked by Docker pull/build\n'
-fi

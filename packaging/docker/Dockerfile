@@ -4,8 +4,8 @@
 # Tongsuo runtime, with standard TLS and RFC 8998 TLS 1.3 national-cryptography
 # profiles. TLCP/NTLS is intentionally not built.
 
-ARG OPENEULER_BASE=quay.io/openeuler/openeuler:24.03-lts-sp4@sha256:17c15554be2a5bc46023acb6e04d609d77642b8c20e236e88deb18e41ae4558e
-ARG OPENEULER_BASE_DIGEST=sha256:17c15554be2a5bc46023acb6e04d609d77642b8c20e236e88deb18e41ae4558e
+ARG OPENEULER_BASE=openeuler/openeuler:24.03-lts-sp4@sha256:bad05fac907838b8c7f15e08fd253b9df06b8956f91893f6ddde001832477e16
+ARG OPENEULER_BASE_DIGEST=sha256:bad05fac907838b8c7f15e08fd253b9df06b8956f91893f6ddde001832477e16
 ARG MDB_VALKEY_VERSION=9.1.3
 ARG MDB_TONGSHUO_VERSION=8.5.0
 ARG MDB_TONGSHUO_OPENSSL_VERSION=3.5.4
@@ -38,7 +38,7 @@ LABEL org.opencontainers.image.title="MDB" \
       org.opencontainers.image.version="${MDB_VERSION}" \
       org.opencontainers.image.licenses="Apache-2.0 AND BSD-3-Clause" \
       org.opencontainers.image.source="https://github.com/scott-wong/mdb" \
-      org.opencontainers.image.base.name="quay.io/openeuler/openeuler:24.03-lts-sp4" \
+      org.opencontainers.image.base.name="openeuler/openeuler:24.03-lts-sp4" \
       org.opencontainers.image.base.digest="${OPENEULER_BASE_DIGEST}" \
       org.opencontainers.image.vendor="MDB" \
       io.mdb.valkey.version="${MDB_VALKEY_VERSION}" \
